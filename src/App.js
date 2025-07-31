@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/navbar";
+import Dashboard from "./components/dashboard";
+import "./App.css";
+import ProjectConfiguration from "./components/projectconfiguration";
+import ProjectSelction from "./components/projectselection";
+import Scanning from "./components/scanning";
+import DashboardThumba from "./components/dashboard";
 
-function App() {
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="app-layout">
+        <Navbar />
+        <div className="content-wrapper">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/project-config" element={<ProjectConfiguration />} />
+            <Route path="/project-selection" element={<ProjectSelction />} />
+            <Route path="scanning" element={<Scanning />} />
+            <Route path="dashboard" element={<DashboardThumba/>} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
   );
-}
+};
 
 export default App;
