@@ -52,8 +52,9 @@ const Navbar = ({ isCollapsed, toggleSidebar, isMobile }) => {
         {navItems.map((item, index) => (
           <NavLink
             to={item.path}
-            className="nav-link"
-            activeClassName="active"
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
             key={index}
             onClick={isMobile ? toggleSidebar : undefined}
           >

@@ -80,4 +80,3 @@ const Scanning = () => {
 };
 
 export default Scanning;
-
