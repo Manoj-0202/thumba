@@ -3,18 +3,7 @@ import '../styles/projectconfiguration.css';
 
 const ProjectConfiguration = () => {
   return (
-    <div className="project-selection-container">
-      <div className="top-fix">
-        <div className="top-left">
-          <h1 className="top-heading">Project Settings</h1>
-        </div>
-        <div className="top-right">
-          <button className="button-watch btn-purple">
-            <i className="fa-solid fa-play"></i> Watch Tutorial
-          </button>
-        </div>
-      </div>
-
+    <div className="project-config-container">
       <div className="settings-container">
         <h2 className="section-title">Project Keystone - Thumba</h2>
         <div className="form-grid">

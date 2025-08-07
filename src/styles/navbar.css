@@ -1,32 +1,52 @@
+
+
 .sidebar {
-  width: 320px;
+  width: 280px;
   height: 100vh;
-  background: linear-gradient(to bottom, #25033f, #7c2d95, #4b0d53);
-  color: #f1f5f9;
-  padding: 24px 20px;
+  background: #1f2937; /* Dark charcoal background */
+  color: #e5e7eb; /* Light gray text */
+  padding: var(--spacing-5) var(--spacing-4);
   box-sizing: border-box;
-  overflow-y: auto;
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 999;
-  box-shadow: 3px 0 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: transform 0.3s ease, width 0.3s ease;
+  box-shadow: var(--shadow-lg);
 }
 
+.sidebar.collapsed {
+  width: 88px;
+}
 
-/* Logo */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-8);
+  padding: 0 var(--spacing-2);
+}
+
 .logo {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 32px;
-  color: #f8fafc;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #f9fafb; /* Slightly brighter for logo */
+  white-space: nowrap;
+  letter-spacing: -0.5px;
 }
 
-/* Navigation */
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: #e5e7eb;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
 .nav-links {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--spacing-2);
 }
 
 .nav-section {
@@ -38,72 +58,116 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: var(--spacing-3);
+  border-radius: var(--border-radius);
   background-color: transparent;
   transition: background 0.2s ease;
   cursor: pointer;
 }
 
-.nav-main:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
 .nav-link {
-  color: #e2e8f0;
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: #e5e7eb;
+  font-size: 0.925rem;
+  font-weight: 400;
   text-decoration: none;
   flex-grow: 1;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-link:hover {
+  background-color: #374151; /* Darker hover for contrast */
   color: #ffffff;
-  text-decoration: none;
+}
+
+.nav-link.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.nav-icon {
+  font-size: 1.15rem;
+  min-width: 24px;
+  text-align: center;
+}
+
+.nav-title {
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+.sidebar.collapsed .nav-title,
+.sidebar.collapsed .dropdown-icon {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
 }
 
 .dropdown-icon {
-  color: #cbd5e1;
-  font-size: 20px;
-  cursor: pointer;
+  color: #e5e7eb;
+  font-size: 1.15rem;
   transition: transform 0.2s ease;
 }
 
-/* Rotate icon when open */
 .nav-section.open .dropdown-icon {
   transform: rotate(90deg);
 }
 
-/* Sub-links */
 .dropdown-links {
-  margin-left: 10px;
-  margin-top: 6px;
+  margin-left: var(--spacing-5);
+  margin-top: var(--spacing-2);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-left: 10px;
-  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  gap: var(--spacing-2);
+  padding-left: var(--spacing-4);
+  border-left: 1px solid #4b5563; /* Darker border for contrast */
 }
 
 .sub-link {
-  font-size: 16px;
+  font-size: 0.875rem;
+  font-weight: 400;
   color: #cbd5e1;
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius);
   text-decoration: none;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sub-link:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: #374151;
   color: #ffffff;
 }
 
-/* Content container */
-.project-config-container {
-  margin-left: 320px; /* sidebar width */
-  padding-top: 70px;
-  padding: 24px 32px;
-  box-sizing: border-box;
-  background-color: #f8fafc;
-  min-height: 100vh;
+.sub-link.active {
+  color: #ffffff;
+  font-weight: 500;
 }
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    z-index: 1100;
+  }
+
+  .sidebar:not(.collapsed) {
+    transform: translateX(0);
+    width: 280px;
+  }
+
+  .sidebar.collapsed {
+    transform: translateX(-100%);
+  }
+
+  .toggle-btn {
+    display: block; /* Ensure toggle is always visible */
+  }
+}
+
+

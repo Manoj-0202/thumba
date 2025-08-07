@@ -1,51 +1,83 @@
 import React, { useState } from "react";
-import '../styles/scanning.css';
+import "../styles/scanning.css";
+import { FiDownloadCloud, FiInbox, FiLoader } from "react-icons/fi";
 
 const Scanning = () => {
   const [userStories, setUserStories] = useState([]);
   const [selectedCount, setSelectedCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
   const totalStories = userStories.length;
+
+  const handleFetchStories = () => {
+    setIsLoading(true);
+    setError(null);
+    // Simulate API call
+    setTimeout(() => {
+      // To test the empty state, comment out the next line
+      // setUserStories([{ id: 1, description: "As a user, I want to log in so that I can access my account." }]);
+      setIsLoading(false);
+      // To test an error state, uncomment the following line
+      // setError("Failed to fetch stories. Please try again.");
+    }, 2000);
+  };
 
   return (
     <div className="scanning-wrapper">
-      {/* Top Bar */}
-      <div className="top-fix">
-        <div className="top-left">
-          <h1 className="top-heading">User Story Scanner - Project Keystone</h1>
-        </div>
-        <div className="top-right">
-          <button className="button-watch">
-            <i className="fa-solid fa-play"></i> Watch Tutorial
-          </button>
-        </div>
-      </div>
-
-      {/* Input Section */}
       <div className="scanning-input-section">
         <input
           type="search"
           placeholder="User Story Description or ID"
           className="search-box"
         />
-        <button className="fetch-button">
-          <i className="fa-solid fa-cloud-download"></i> Fetch User Story
+        <button className="fetch-button" onClick={handleFetchStories} disabled={isLoading}>
+          {isLoading ? (
+            <><FiLoader className="spinner" /> Fetching...</>
+          ) : (
+            <><FiDownloadCloud /> Fetch User Story</>
+          )}
         </button>
       </div>
 
-      {/* Selection Info */}
       <div className="selection-bar">
         <label className="select-all">
-          <input type="checkbox" disabled /> Select All
+          <input type="checkbox" disabled={totalStories === 0} /> Select All
         </label>
-        <span className="story-count">{selectedCount} out of {totalStories} stories selected</span>
+        <span className="story-count">
+          {selectedCount} out of {totalStories} stories selected
+        </span>
       </div>
 
-      {/* User Stories Section */}
-      <div className="story-result">
-        <p>No User Stories Found!<br />Please Fetch to Continue</p>
+      <div className="story-result-wrapper">
+        {isLoading ? (
+          <div className="loading-state">
+            <FiLoader className="spinner" />
+            <p>Loading Stories...</p>
+          </div>
+        ) : error ? (
+          <div className="empty-state">
+            <FiInbox className="empty-state-icon" />
+            <h3 className="empty-state-title">An Error Occurred</h3>
+            <p className="empty-state-text">{error}</p>
+          </div>
+        ) : totalStories === 0 ? (
+          <div className="empty-state">
+            <FiInbox className="empty-state-icon" />
+            <h3 className="empty-state-title">No User Stories Found</h3>
+            <p className="empty-state-text">
+              Click the "Fetch User Story" button to get started.
+            </p>
+          </div>
+        ) : (
+          <div className="story-list">
+            {/* Render user stories here */}
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
 export default Scanning;
+
