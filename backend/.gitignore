@@ -1,1 +1,7 @@
 backend/.env
+backend/venvread# Ignore virtual environment
+venv/
+venvread/
+
+# Ignore environment variables file
+.env

@@ -275,7 +275,7 @@ const GenerateUserStories = () => {
               {Object.entries(generatedTestCases).map(([section, userStoryBlocks]) => (
                 <div key={section}>
                   <h4>{section}</h4>
-                  {userStoryBlocks.map((userStoryBlock, usIndex) => (
+                  {Object.values(userStoryBlocks).map((userStoryBlock, usIndex) => (
                     <div key={usIndex}>
                       <h5>User Story: {userStoryBlock.user_story}</h5>
                       <ul className="generated-list">
